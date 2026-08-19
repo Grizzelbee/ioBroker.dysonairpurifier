@@ -1438,7 +1438,7 @@ class dysonAirPurifier extends utils.Adapter {
             },
             state === 'online',
         );
-        const anyOnline = devices.some(d => d.Serial === device ? state === 'online' : d.mqttClient?.connected);
+        const anyOnline = devices.some(d => (d.Serial === device ? state === 'online' : d.mqttClient?.connected));
         this.setState('info.connection', anyOnline, true);
     }
 
